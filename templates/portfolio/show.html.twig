@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ project.title }} — Eliott Charmeaux{% endblock %}
+
+{% block body %}
+<div class="max-w-4xl mx-auto px-6 pt-6 space-y-8">
+
+    <a href="{{ path('app_home') }}#projets" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface border border-ink/15 font-mono text-xs uppercase tracking-wider text-ink hover:border-ink transition">
+        ← Retour à la galerie
+    </a>
+
+    <article class="bg-surface border border-ink/15 rounded-[2rem] overflow-hidden shadow-sm">
+        <div class="h-44 p-8 flex flex-col justify-between border-b border-ink/10 pattern-{{ project.category }}">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="px-3.5 py-1 rounded-full text-xs font-mono uppercase tracking-wider bg-surface/95 text-ink border border-ink/15">
+                    {{ project.categoryLabel }}
+                </span>
+                <span class="px-3.5 py-1 rounded-full text-xs font-mono bg-surface/95 text-ink/75 border border-ink/15">
+                    {{ project.context }} • {{ project.date }}
+                </span>
+            </div>
+        </div>
+
+        <div class="p-8 md:p-12 space-y-8">
+            <div class="space-y-4">
+                <h1 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-tight">
+                    {{ project.title }}
+                </h1>
+                <p class="text-lg text-ink/75 leading-relaxed">
+                    {{ project.description }}
+                </p>
+            </div>
+
+            <div class="space-y-4 pt-8 border-t border-ink/10">
+                <h2 class="font-display font-bold text-xl text-ink">
+                    Objectifs & <span class="font-serif italic font-normal text-2xl text-cobalt">réalisation technique</span>
+                </h2>
+                <ul class="space-y-3.5">
+                    {% for objective in project.objectives %}
+                        <li class="flex items-start gap-3.5 text-ink/80">
+                            <span class="w-2 h-2 rounded-full bg-vermilion mt-2 shrink-0"></span>
+                            <span>{{ objective }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="space-y-3 pt-8 border-t border-ink/10">
+                <h2 class="font-mono text-xs uppercase tracking-wider text-ink/50">Technologies & Outils</h2>
+                <div class="flex flex-wrap gap-2">
+                    {% for tag in project.tags %}
+                        <span class="px-3.5 py-1.5 rounded-full bg-paper text-ink text-xs font-mono border border-ink/15">
+                            {{ tag }}
+                        </span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </article>
+
+</div>
+{% endblock %}

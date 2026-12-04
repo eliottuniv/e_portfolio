@@ -1,3 +1,162 @@
+:root {
+    --paper: 246 244 239;      /* Fond papier crème #f6f4ef */
+    --surface: 255 255 255;    /* Cartes blanches #ffffff */
+    --ink: 18 18 18;           /* Texte encre noire #121212 */
+    --cobalt: 29 78 216;       /* Bleu cobalt #1d4ed8 */
+    --vermilion: 255 77 42;    /* Rouge vermillon #ff4d2a */
+    --grid-line: rgba(18, 18, 18, 0.045);
+    --card-shadow: #121212;
+}
+
+html.dark {
+    --paper: 11 12 16;         /* Fond noir galerie #0b0c10 */
+    --surface: 22 24 31;       /* Cartes anthracite #16181f */
+    --ink: 242 240 234;        /* Texte blanc cassé chaud #f2f0ea */
+    --cobalt: 96 165 250;      /* Bleu électrique lumineux #60a5fa */
+    --vermilion: 255 107 74;   /* Vermillon néon doux #ff6b4a */
+    --grid-line: rgba(255, 255, 255, 0.045);
+    --card-shadow: #60a5fa;
+}
+
 body {
-    background-color: skyblue;
+    background-color: rgb(var(--paper));
+    color: rgb(var(--ink));
+    background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Texture grain papier artistique */
+.noise-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Halo lumineux doux suivant le curseur */
+#cursor-aura {
+    position: fixed;
+    width: 440px;
+    height: 440px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(29, 78, 216, 0.12) 0%, rgba(255, 77, 42, 0.07) 45%, transparent 70%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+}
+
+html.dark #cursor-aura {
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.14) 0%, rgba(255, 107, 74, 0.08) 45%, transparent 70%);
+}
+
+/* Cartes galerie avec ombre franche adaptative */
+.art-card {
+    border: 1px solid rgb(var(--ink) / 0.14);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.3s ease,
+                background-color 0.35s ease;
+}
+
+.art-card:hover {
+    transform: translate(-3px, -4px);
+    border-color: rgb(var(--ink));
+    box-shadow: 6px 6px 0px var(--card-shadow);
+}
+
+/* Bandeau défilant continu */
+@keyframes marqueeScroll {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: marqueeScroll 24s linear infinite !important;
+}
+
+.marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused !important;
+}
+
+/* Rotation lente du sceau artistique */
+@keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+    animation: spinSlow 18s linear infinite;
+}
+
+/* Apparition fluide au défilement */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Motifs géométriques adaptés aux deux thèmes */
+.pattern-reseau {
+    background-color: #e8eeff;
+    background-image: radial-gradient(circle at 80% 50%, transparent 18px, rgba(29, 78, 216, 0.18) 19px, rgba(29, 78, 216, 0.18) 21px, transparent 22px),
+                      radial-gradient(circle at 80% 50%, transparent 38px, rgba(29, 78, 216, 0.14) 39px, rgba(29, 78, 216, 0.14) 41px, transparent 42px),
+                      radial-gradient(circle at 80% 50%, transparent 58px, rgba(29, 78, 216, 0.10) 59px, rgba(29, 78, 216, 0.10) 61px, transparent 62px);
+}
+
+html.dark .pattern-reseau {
+    background-color: #13203b;
+    background-image: radial-gradient(circle at 80% 50%, transparent 18px, rgba(96, 165, 250, 0.28) 19px, rgba(96, 165, 250, 0.28) 21px, transparent 22px),
+                      radial-gradient(circle at 80% 50%, transparent 38px, rgba(96, 165, 250, 0.2) 39px, rgba(96, 165, 250, 0.2) 41px, transparent 42px),
+                      radial-gradient(circle at 80% 50%, transparent 58px, rgba(96, 165, 250, 0.12) 59px, rgba(96, 165, 250, 0.12) 61px, transparent 62px);
+}
+
+.pattern-systeme {
+    background-color: #161616;
+    background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.06),
+        rgba(255, 255, 255, 0.06) 8px,
+        transparent 8px,
+        transparent 16px
+    );
+}
+
+html.dark .pattern-systeme {
+    background-color: #07080b;
+    background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.08),
+        rgba(255, 255, 255, 0.08) 8px,
+        transparent 8px,
+        transparent 16px
+    );
+}
+
+.pattern-dev {
+    background-color: #ffece6;
+    background-image: radial-gradient(#ff4d2a 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
+}
+
+html.dark .pattern-dev {
+    background-color: #2b1614;
+    background-image: radial-gradient(#ff6b4a 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
 }

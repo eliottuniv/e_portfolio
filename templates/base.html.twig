@@ -1,24 +1,329 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Eliott Charmeaux — Portfolio{% endblock %}</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%231d4ed8%22/></svg>">
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
 
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Syne"', 'sans-serif'],
+                        serif: ['"Instrument Serif"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        paper: 'rgb(var(--paper) / <alpha-value>)',
+                        surface: 'rgb(var(--surface) / <alpha-value>)',
+                        ink: 'rgb(var(--ink) / <alpha-value>)',
+                        cobalt: 'rgb(var(--cobalt) / <alpha-value>)',
+                        vermilion: 'rgb(var(--vermilion) / <alpha-value>)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --paper: 246 244 239;      /* Papier crème #f6f4ef */
+            --surface: 255 255 255;    /* Cartes blanches #ffffff */
+            --ink: 18 18 18;           /* Encre noire #121212 */
+            --cobalt: 29 78 216;       /* Bleu cobalt #1d4ed8 */
+            --vermilion: 255 77 42;    /* Rouge vermillon #ff4d2a */
+            --grid-line: rgba(18, 18, 18, 0.045);
+            --card-shadow: #121212;
+        }
+
+        html.dark {
+            --paper: 11 12 16;         /* Noir galerie #0b0c10 */
+            --surface: 22 24 31;       /* Anthracite #16181f */
+            --ink: 242 240 234;        /* Blanc cassé chaud #f2f0ea */
+            --cobalt: 96 165 250;      /* Bleu lumineux #60a5fa */
+            --vermilion: 255 107 74;   /* Vermillon vif #ff6b4a */
+            --grid-line: rgba(255, 255, 255, 0.05);
+            --card-shadow: #60a5fa;
+        }
+
+        body {
+            background-color: rgb(var(--paper));
+            color: rgb(var(--ink));
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 44px 44px;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        #cursor-aura {
+            position: fixed;
+            width: 440px;
+            height: 440px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(29, 78, 216, 0.12) 0%, rgba(255, 77, 42, 0.07) 45%, transparent 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        html.dark #cursor-aura {
+            background: radial-gradient(circle, rgba(96, 165, 250, 0.14) 0%, rgba(255, 107, 74, 0.08) 45%, transparent 70%);
+        }
+
+        .art-card {
+            border: 1px solid rgb(var(--ink) / 0.15);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.3s ease,
+                        background-color 0.35s ease;
+        }
+
+        .art-card:hover {
+            transform: translate(-3px, -4px);
+            border-color: rgb(var(--ink));
+            box-shadow: 6px 6px 0px var(--card-shadow);
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
+        .marquee-track {
+            display: flex;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            width: max-content;
+            will-change: transform;
+            animation: marqueeScroll 24s linear infinite;
+        }
+
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-spin-slow {
+            animation: spinSlow 20s linear infinite;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pattern-reseau {
+            background-color: #e8eeff;
+            background-image: radial-gradient(circle at 80% 50%, transparent 18px, rgba(29, 78, 216, 0.18) 19px, rgba(29, 78, 216, 0.18) 21px, transparent 22px),
+                              radial-gradient(circle at 80% 50%, transparent 38px, rgba(29, 78, 216, 0.14) 39px, rgba(29, 78, 216, 0.14) 41px, transparent 42px),
+                              radial-gradient(circle at 80% 50%, transparent 58px, rgba(29, 78, 216, 0.10) 59px, rgba(29, 78, 216, 0.10) 61px, transparent 62px);
+        }
+
+        html.dark .pattern-reseau {
+            background-color: #13203b;
+            background-image: radial-gradient(circle at 80% 50%, transparent 18px, rgba(96, 165, 250, 0.28) 19px, rgba(96, 165, 250, 0.28) 21px, transparent 22px),
+                              radial-gradient(circle at 80% 50%, transparent 38px, rgba(96, 165, 250, 0.2) 39px, rgba(96, 165, 250, 0.2) 41px, transparent 42px),
+                              radial-gradient(circle at 80% 50%, transparent 58px, rgba(96, 165, 250, 0.12) 59px, rgba(96, 165, 250, 0.12) 61px, transparent 62px);
+        }
+
+        .pattern-systeme {
+            background-color: #161616;
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.06),
+                rgba(255, 255, 255, 0.06) 8px,
+                transparent 8px,
+                transparent 16px
+            );
+        }
+
+        html.dark .pattern-systeme {
+            background-color: #07080b;
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.08),
+                rgba(255, 255, 255, 0.08) 8px,
+                transparent 8px,
+                transparent 16px
+            );
+        }
+
+        .pattern-dev {
+            background-color: #ffece6;
+            background-image: radial-gradient(#ff4d2a 1.5px, transparent 1.5px);
+            background-size: 16px 16px;
+        }
+
+        html.dark .pattern-dev {
+            background-color: #2b1614;
+            background-image: radial-gradient(#ff6b4a 1.5px, transparent 1.5px);
+            background-size: 16px 16px;
+        }
+    </style>
+
+    {% block stylesheets %}{% endblock %}
+    {% block javascripts %}
+        {% block importmap %}{{ importmap('app') }}{% endblock %}
+    {% endblock %}
+</head>
+<body class="antialiased text-ink selection:bg-cobalt selection:text-white relative overflow-x-hidden">
+
+    <div class="noise-overlay"></div>
+    <div id="cursor-aura" class="hidden md:block"></div>
+
+    <header class="fixed top-4 inset-x-0 z-50 px-4">
+        <div class="max-w-5xl mx-auto rounded-full bg-surface/90 backdrop-blur-md border border-ink/15 px-5 h-14 flex items-center justify-between shadow-sm">
+            <a href="{{ path('app_home') }}" class="font-display font-extrabold text-base tracking-tight text-ink flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-vermilion"></span>
+                <span>EC<span class="text-cobalt">/26</span></span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-xs font-mono uppercase tracking-wider text-ink/75">
+                <a href="{{ path('app_home') }}#apropos" class="hover:text-cobalt transition">Profil</a>
+                <a href="{{ path('app_home') }}#competences" class="hover:text-cobalt transition">Compétences</a>
+                <a href="{{ path('app_home') }}#parcours" class="hover:text-cobalt transition">Parcours</a>
+                <a href="{{ path('app_home') }}#projets" class="hover:text-cobalt transition">Travaux</a>
+                <a href="{{ path('app_home') }}#contact" class="px-4 py-2 rounded-full bg-ink text-paper font-semibold hover:bg-cobalt hover:text-white transition">
+                    Contact ↗
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" type="button" class="w-9 h-9 rounded-full bg-paper border border-ink/15 flex items-center justify-center text-ink hover:border-ink transition" aria-label="Changer de thème" title="Activer / désactiver le mode sombre">
+                    <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <svg class="w-4 h-4 block dark:hidden text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                </button>
+
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-full text-ink hover:bg-ink/5 transition" aria-label="Ouvrir le menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <nav id="mobile-menu" class="hidden md:hidden max-w-5xl mx-auto mt-2 rounded-2xl bg-surface/95 backdrop-blur-md border border-ink/15 px-6 py-4 space-y-3 text-sm font-mono uppercase tracking-wider text-ink shadow-lg">
+            <a href="{{ path('app_home') }}#apropos" class="mobile-link block py-1.5 hover:text-cobalt">01. Profil</a>
+            <a href="{{ path('app_home') }}#competences" class="mobile-link block py-1.5 hover:text-cobalt">02. Compétences</a>
+            <a href="{{ path('app_home') }}#parcours" class="mobile-link block py-1.5 hover:text-cobalt">03. Parcours</a>
+            <a href="{{ path('app_home') }}#projets" class="mobile-link block py-1.5 hover:text-cobalt">04. Travaux</a>
+            <a href="{{ path('app_home') }}#contact" class="mobile-link block py-2.5 text-center rounded-full bg-ink text-paper font-semibold">Contact ↗</a>
+        </nav>
+    </header>
+
+    <main class="relative z-10 pt-28 md:pt-32">
         {% block body %}{% endblock %}
-    </body>
+    </main>
+
+    <footer class="relative z-10 border-t border-ink/10 mt-28 py-10 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink/60">
+            <p>© {{ "now"|date("Y") }} — ELIOTT CHARMEAUX. TOUS DROITS RÉSERVÉS.</p>
+            <p>PROPULSÉ PAR <span class="text-ink font-semibold">SYMFONY</span></p>
+        </div>
+    </footer>
+
+    <script>
+        if (!window.__portfolioArtReady) {
+            window.__portfolioArtReady = true;
+
+            const aura = document.getElementById('cursor-aura');
+            if (aura) {
+                window.addEventListener('mousemove', (e) => {
+                    aura.style.left = e.clientX + 'px';
+                    aura.style.top = e.clientY + 'px';
+                });
+            }
+
+            const initReveal = () => {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+            };
+            initReveal();
+            document.addEventListener('turbo:load', initReveal);
+
+            document.addEventListener('click', (event) => {
+                if (event.target.closest('#theme-toggle')) {
+                    const isDark = document.documentElement.classList.toggle('dark');
+                    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                    return;
+                }
+
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (event.target.closest('#mobile-menu-btn') && mobileMenu) {
+                    mobileMenu.classList.toggle('hidden');
+                    return;
+                }
+
+                if (event.target.closest('.mobile-link') && mobileMenu) {
+                    mobileMenu.classList.add('hidden');
+                }
+
+                const filterBtn = event.target.closest('.filter-btn');
+                if (filterBtn) {
+                    const buttons = document.querySelectorAll('.filter-btn');
+                    const cards = document.querySelectorAll('.project-card');
+
+                    buttons.forEach((b) => {
+                        b.classList.remove('bg-ink', 'text-paper');
+                        b.classList.add('bg-surface/80', 'text-ink', 'border', 'border-ink/15');
+                    });
+
+                    filterBtn.classList.remove('bg-surface/80', 'text-ink', 'border', 'border-ink/15');
+                    filterBtn.classList.add('bg-ink', 'text-paper');
+
+                    const filter = filterBtn.dataset.filter;
+                    cards.forEach((card) => {
+                        card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+                    });
+                }
+            });
+        }
+    </script>
+</body>
 </html>

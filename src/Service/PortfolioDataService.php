@@ -1,9 +1,11 @@
 <?php
-
+// Déclare l'espace de noms (namespace) pour que Symfony retrouve automatiquement cette classe
 namespace App\Service;
 
+// Classe finale (non héritable) qui centralise toutes les données affichées sur le portfolio
 final class PortfolioDataService
 {
+    // Retourne le tableau associatif de tes compétences classées par grand domaine
     public function getSkills(): array
     {
         return [
@@ -13,6 +15,7 @@ final class PortfolioDataService
         ];
     }
 
+// Retourne les étapes chronologiques de ta formation pour la section Parcours
     public function getTimeline(): array
     {
         return [

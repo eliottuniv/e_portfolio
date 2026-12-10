@@ -2,56 +2,40 @@
 
 namespace App\Controller;
 
-use App\Form\ContactType;
-use App\Service\PortfolioDataService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class PortfolioController extends AbstractController
 {
-    public function __construct(
-        private PortfolioDataService $portfolioData
-    ) {
+    // http://127.0.0.1:8000/ redirige vers la version anglaise
+    #[Route('/', name: 'app_root')]
+    public function root(): Response
+    {
+        return $this->redirectToRoute('app_home', ['_locale' => 'en']);
     }
 
-    #[Route('/', name: 'app_home')]
-    public function index(Request $request): Response
+    #[Route('/{_locale}', name: 'app_home', requirements: ['_locale' => 'fr|en'])]
+    public function index(): Response
     {
-        $form = $this->createForm(ContactType::class);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $data = $form->getData();
-
-            $this->addFlash(
-                'success',
-                sprintf('Merci %s, ton message a bien été enregistré !', $data['name'])
-            );
-
-            return $this->redirect($this->generateUrl('app_home') . '#contact');
-        }
-
-        return $this->render('portfolio/index.html.twig', [
-            'skills' => $this->portfolioData->getSkills(),
-            'timeline' => $this->portfolioData->getTimeline(),
-            'projects' => $this->portfolioData->getProjects(),
-            'contactForm' => $form->createView(),
-        ]);
+        return $this->render('portfolio/index.html.twig');
     }
 
-    #[Route('/projet/{slug}', name: 'app_project_show')]
-    public function show(string $slug): Response
+    #[Route('/{_locale}/a-propos', name: 'app_about', requirements: ['_locale' => 'fr|en'])]
+    public function about(): Response
     {
-        $project = $this->portfolioData->getProjectBySlug($slug);
+        return $this->render('portfolio/about.html.twig');
+    }
 
-        if (!$project) {
-            throw $this->createNotFoundException('Ce projet est introuvable.');
-        }
+    #[Route('/{_locale}/projets', name: 'app_projects', requirements: ['_locale' => 'fr|en'])]
+    public function projects(): Response
+    {
+        return $this->render('portfolio/projects.html.twig');
+    }
 
-        return $this->render('portfolio/show.html.twig', [
-            'project' => $project,
-        ]);
+    #[Route('/{_locale}/CV', name: 'app_CV', requirements: ['_locale' => 'fr|en'])]
+    public function CV(): Response
+    {
+        return $this->render('portfolio/CV.html.twig');
     }
 }

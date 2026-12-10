@@ -1,267 +1,36 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-<div class="space-y-28">
 
-    {# SECTION HERO MONUMENTALE #}
-    <section id="apropos" class="max-w-6xl mx-auto px-6 pt-6 md:pt-12">
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface border border-ink/15 text-xs font-mono uppercase tracking-wider">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                <span>Alternance 2027 • Réseaux, Systèmes & Dev</span>
+    <section class="hero">
+        <h1 class="grand-nom">
+            Eliott<br>
+            <span>Portfolio</span><span class="point-orange">.</span>
+        </h1>
+
+        <p class="sous-titre">{{ 'home.subtitle'|trans }}</p>
+
+        <a href="{{ path('app_projects') }}" class="bouton">{{ 'home.see_projects'|trans }}</a>
+    </section>
+
+    {# Aperçu des projets #}
+    <section class="section">
+        <h2 class="titre-section">{{ 'home.projects_title'|trans }}</h2>
+
+        <div class="grille">
+            <div class="carte">
+                <h3>{{ 'home.project1_title'|trans }}</h3>
+                <p>{{ 'home.project1_text'|trans }}</p>
             </div>
-            <span class="font-mono text-xs text-ink/55">I.U.T. DE ROANNE — BUT R&T</span>
-        </div>
-
-        {# NOM EN GÉANT + SCEAU ROTATIF ARTISTIQUE #}
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
-            <h1 class="font-display font-extrabold uppercase tracking-tighter text-ink leading-[0.88] select-none" style="font-size: clamp(3.3rem, 10.5vw, 8.8rem);">
-                Eliott<br>
-                <span class="font-serif italic font-normal lowercase text-cobalt tracking-normal">Charmeaux</span><span class="inline-block w-4 h-4 md:w-6 md:h-6 rounded-full bg-vermilion ml-2 align-baseline"></span>
-            </h1>
-
-            <div class="hidden sm:flex items-center justify-center w-32 h-32 rounded-full border border-ink/15 bg-surface/80 backdrop-blur-sm relative shrink-0 shadow-sm">
-                <svg class="w-28 h-28 animate-spin-slow text-ink" viewBox="0 0 100 100">
-                    <defs>
-                        <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"/>
-                    </defs>
-                    <text class="font-mono text-[8.5px] uppercase fill-current">
-                        <textPath href="#circlePath" textLength="222" lengthAdjust="spacing">ALTERNANCE 2027 • BUT R&amp;T • ROANNE •</textPath>
-                    </text>
-                </svg>
-                <span class="absolute w-3.5 h-3.5 rounded-full bg-vermilion"></span>
+            <div class="carte">
+                <h3>{{ 'home.project2_title'|trans }}</h3>
+                <p>{{ 'home.project2_text'|trans }}</p>
             </div>
-        </div>
-        <div class="grid md:grid-cols-12 gap-8 items-end pt-6 border-t border-ink/15">
-            <p class="md:col-span-7 text-ink/80 text-lg md:text-xl leading-relaxed">
-                Architectures <span class="font-serif italic text-2xl text-cobalt">réseaux sécurisées</span>, administration système Linux et développement logiciel en Python, C et Symfony.
-            </p>
-
-            <div class="md:col-span-5 flex flex-wrap md:justify-end gap-3">
-                <a href="#projets" class="px-6 py-3.5 rounded-full bg-ink text-paper font-mono text-xs uppercase tracking-wider font-semibold hover:bg-cobalt hover:text-white transition">
-                    Explorer les travaux ↓
-                </a>
-                <a href="{{ asset('cv-eliott-charmeaux.pdf') }}" target="_blank" class="px-6 py-3.5 rounded-full bg-surface border border-ink/20 text-ink font-mono text-xs uppercase tracking-wider font-semibold hover:border-ink transition">
-                    CV (PDF) ↗
-                </a>
+            <div class="carte">
+                <h3>{{ 'home.project3_title'|trans }}</h3>
+                <p>{{ 'home.project3_text'|trans }}</p>
             </div>
         </div>
     </section>
 
-    {# BANDEAU DÉFILANT ARTISTIQUE #}
-    <div class="marquee-wrapper border-y border-ink/15 bg-surface/75 backdrop-blur-sm py-4 overflow-hidden select-none">
-        <div class="marquee-track font-display font-extrabold text-xl md:text-2xl uppercase tracking-tight text-ink/85">
-            <span class="mx-6">Cisco IOS</span>
-            <span class="text-vermilion">✦</span>
-            <span class="mx-6 font-serif italic font-normal text-3xl text-cobalt">Architecture VLAN</span>
-            <span class="text-vermilion">✦</span>
-            <span class="mx-6">Linux & Docker</span>
-            <span class="text-vermilion">✦</span>
-            <span class="mx-6 font-serif italic font-normal text-3xl text-cobalt">Python & Scapy</span>
-            <span class="text-vermilion">✦</span>
-            <span class="mx-6">Symfony & Twig</span>
-            <span class="text-vermilion">✦</span>
-            <span class="mx-6 font-serif italic font-normal text-3xl text-cobalt">Langage C</span>
-            <span class="text-vermilion">✦</span>
-            {# Répétition pour boucle infinie #}
-            <span class="mx-6">Cisco IOS</span>
-            <span class="text-vermilion">✦</span>
-            <span class="mx-6 font-serif italic font-normal text-3xl text-cobalt">Architecture VLAN</span>
-            <span class="text-vermilion">✦</span>
-            <span class="mx-6">Linux & Docker</span>
-            <span class="text-vermilion">✦</span>
-            <span class="mx-6 font-serif italic font-normal text-3xl text-cobalt">Python & Scapy</span>
-            <span class="text-vermilion">✦</span>
-            <span class="mx-6">Symfony & Twig</span>
-            <span class="text-vermilion">✦</span>
-            <span class="mx-6 font-serif italic font-normal text-3xl text-cobalt">Langage C</span>
-            <span class="text-vermilion">✦</span>
-        </div>
-    </div>
-
-    {# SECTION COMPÉTENCES — BENTO ASYMÉTRIQUE #}
-    <section id="competences" class="max-w-6xl mx-auto px-6 space-y-10 reveal">
-        <div>
-            <p class="font-mono text-xs uppercase tracking-widest text-vermilion font-semibold mb-2">01 — Savoir-faire</p>
-            <h2 class="font-display font-extrabold text-3xl md:text-5xl tracking-tight text-ink">
-                Boîte à outils <span class="font-serif italic font-normal text-cobalt">technique</span>
-            </h2>
-        </div>
-
-        <div class="grid md:grid-cols-12 gap-6">
-            {% for category, items in skills %}
-                {% set isHighlight = loop.index == 2 %}
-                <div class="art-card rounded-3xl p-7 flex flex-col justify-between
-                    {% if loop.index == 1 %}md:col-span-5 bg-surface text-ink
-                    {% elseif isHighlight %}md:col-span-7 bg-[#141414] dark:bg-[#1b2234] text-[#f6f4ef]
-                    {% else %}md:col-span-12 bg-cobalt/10 text-ink{% endif %}">
-                    
-                    <div class="flex items-start justify-between mb-8">
-                        <h3 class="font-display font-bold text-2xl">{{ category }}</h3>
-                        <span class="font-serif italic text-4xl {% if isHighlight %}text-vermilion{% else %}text-cobalt{% endif %}">
-                            0{{ loop.index }}
-                        </span>
-                    </div>
-
-                    <div class="flex flex-wrap gap-2.5">
-                        {% for skill in items %}
-                            <span class="px-3.5 py-1.5 rounded-full text-xs font-mono font-medium
-                                {% if isHighlight %}bg-white/10 text-[#f6f4ef] border border-white/15
-                                {% else %}bg-surface text-ink border border-ink/15{% endif %}">
-                                {{ skill }}
-                            </span>
-                        {% endfor %}
-                    </div>
-                </div>
-            {% endfor %}
-        </div>
-    </section>
-
-    {# SECTION PARCOURS — STYLE ÉDITORIAL #}
-    <section id="parcours" class="max-w-6xl mx-auto px-6 space-y-10 reveal">
-        <div>
-            <p class="font-mono text-xs uppercase tracking-widest text-vermilion font-semibold mb-2">02 — Trajectoire</p>
-            <h2 class="font-display font-extrabold text-3xl md:text-5xl tracking-tight text-ink">
-                Parcours & <span class="font-serif italic font-normal text-cobalt">formation</span>
-            </h2>
-        </div>
-
-        <div class="border-t border-ink/15 divide-y divide-ink/15">
-            {% for item in timeline %}
-                <div class="py-8 grid md:grid-cols-12 gap-4 items-baseline group hover:bg-surface/70 px-4 -mx-4 rounded-2xl transition">
-                    <span class="md:col-span-3 font-mono text-xs uppercase tracking-wider text-cobalt font-semibold">
-                        {{ item.period }}
-                    </span>
-                    <div class="md:col-span-4">
-                        <h3 class="font-display font-bold text-xl text-ink group-hover:text-cobalt transition">{{ item.title }}</h3>
-                        <p class="font-mono text-xs text-ink/55 mt-1">{{ item.place }}</p>
-                    </div>
-                    <p class="md:col-span-5 text-sm text-ink/75 leading-relaxed">
-                        {{ item.description }}
-                    </p>
-                </div>
-            {% endfor %}
-        </div>
-    </section>
-
-    {# SECTION PROJETS — GALERIE D'EXPOSITION #}
-    <section id="projets" class="max-w-6xl mx-auto px-6 space-y-10 reveal">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-                <p class="font-mono text-xs uppercase tracking-widest text-vermilion font-semibold mb-2">03 — Exposition</p>
-                <h2 class="font-display font-extrabold text-3xl md:text-5xl tracking-tight text-ink">
-                    Travaux <span class="font-serif italic font-normal text-cobalt">sélectionnés</span>
-                </h2>
-            </div>
-
-            <div class="flex flex-wrap gap-2">
-                <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider bg-ink text-paper transition">Tous</button>
-                <button data-filter="reseau" class="filter-btn px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider bg-surface/80 text-ink border border-ink/15 hover:border-ink transition">Réseaux</button>
-                <button data-filter="systeme" class="filter-btn px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider bg-surface/80 text-ink border border-ink/15 hover:border-ink transition">Systèmes</button>
-                <button data-filter="dev" class="filter-btn px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider bg-surface/80 text-ink border border-ink/15 hover:border-ink transition">Dev</button>
-            </div>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-7">
-            {% for project in projects %}
-                <a href="{{ path('app_project_show', {slug: project.slug}) }}" data-category="{{ project.category }}" class="project-card art-card bg-surface rounded-3xl overflow-hidden flex flex-col justify-between group">
-                    <div>
-                        <div class="h-36 p-5 flex flex-col justify-between border-b border-ink/10 pattern-{{ project.category }}">
-                            <div class="flex items-center justify-between">
-                                <span class="px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-surface/95 text-ink border border-ink/15">
-                                    {{ project.categoryLabel }}
-                                </span>
-                                <span class="w-8 h-8 rounded-full bg-surface/95 border border-ink/15 flex items-center justify-center text-ink text-xs group-hover:bg-ink group-hover:text-paper transition">
-                                    ↗
-                                </span>
-                            </div>
-                            <span class="font-serif italic text-3xl {% if project.category == 'systeme' %}text-white/90{% else %}text-ink/85{% endif %}">
-                                N° 0{{ loop.index }}
-                            </span>
-                        </div>
-
-                        <div class="p-6">
-                            <h3 class="font-display font-bold text-xl text-ink group-hover:text-cobalt transition mb-2.5">
-                                {{ project.title }}
-                            </h3>
-                            <p class="text-ink/70 text-sm leading-relaxed">
-                                {{ project.description }}
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="px-6 pb-6 pt-3 flex flex-wrap gap-2">
-                        {% for tag in project.tags %}
-                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-paper text-ink/75 border border-ink/10">
-                                #{{ tag }}
-                            </span>
-                        {% endfor %}
-                    </div>
-                </a>
-            {% endfor %}
-        </div>
-    </section>
-
-    {# SECTION CONTACT AVEC FORMULAIRE SYMFONY #}
-    <section id="contact" class="max-w-6xl mx-auto px-6 reveal">
-        <div class="art-card rounded-[2rem] bg-surface p-8 md:p-14 grid lg:grid-cols-12 gap-10 items-start">
-            <div class="lg:col-span-5 space-y-5">
-                <p class="font-mono text-xs uppercase tracking-widest text-vermilion font-semibold">04 — Collaborer</p>
-                <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-tight">
-                    Construisons la suite <span class="font-serif italic font-normal text-cobalt">ensemble</span>.
-                </h2>
-                <p class="text-ink/75 text-base leading-relaxed">
-                    À la recherche d'une alternance en réseaux, systèmes ou développement : laisse-moi un message directement via ce formulaire.
-                </p>
-                <div class="pt-2 space-y-2 font-mono text-xs text-ink/60">
-                    <p>LOCALISATION : ROANNE / LYON</p>
-                    <p>DISPONIBILITÉ : ALTERNANCE 2027</p>
-                </div>
-            </div>
-
-            <div class="lg:col-span-7">
-                {% for message in app.flashes('success') %}
-                    <div class="mb-6 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-mono text-xs">
-                        ✓ {{ message }}
-                    </div>
-                {% endfor %}
-
-                {{ form_start(contactForm, {'attr': {'class': 'space-y-4'}}) }}
-                    <div class="grid sm:grid-cols-2 gap-4">
-                        <div>
-                            {{ form_label(contactForm.name, null, {'label_attr': {'class': 'block font-mono text-xs uppercase tracking-wider text-ink/70 mb-2'}}) }}
-                            {{ form_widget(contactForm.name, {'attr': {'class': 'w-full rounded-2xl bg-paper border border-ink/15 px-4 py-3 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-cobalt transition'}}) }}
-                            <div class="text-xs text-vermilion font-mono mt-1">{{ form_errors(contactForm.name) }}</div>
-                        </div>
-
-                        <div>
-                            {{ form_label(contactForm.email, null, {'label_attr': {'class': 'block font-mono text-xs uppercase tracking-wider text-ink/70 mb-2'}}) }}
-                            {{ form_widget(contactForm.email, {'attr': {'class': 'w-full rounded-2xl bg-paper border border-ink/15 px-4 py-3 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-cobalt transition'}}) }}
-                            <div class="text-xs text-vermilion font-mono mt-1">{{ form_errors(contactForm.email) }}</div>
-                        </div>
-                    </div>
-
-                    <div>
-                        {{ form_label(contactForm.subject, null, {'label_attr': {'class': 'block font-mono text-xs uppercase tracking-wider text-ink/70 mb-2'}}) }}
-                        {{ form_widget(contactForm.subject, {'attr': {'class': 'w-full rounded-2xl bg-paper border border-ink/15 px-4 py-3 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-cobalt transition'}}) }}
-                        <div class="text-xs text-vermilion font-mono mt-1">{{ form_errors(contactForm.subject) }}</div>
-                    </div>
-
-                    <div>
-                        {{ form_label(contactForm.message, null, {'label_attr': {'class': 'block font-mono text-xs uppercase tracking-wider text-ink/70 mb-2'}}) }}
-                        {{ form_widget(contactForm.message, {'attr': {'class': 'w-full rounded-2xl bg-paper border border-ink/15 px-4 py-3 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-cobalt transition'}}) }}
-                        <div class="text-xs text-vermilion font-mono mt-1">{{ form_errors(contactForm.message) }}</div>
-                    </div>
-
-                    <div class="pt-2">
-                        <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-full bg-ink text-paper font-mono text-xs uppercase tracking-wider font-bold hover:bg-cobalt hover:text-white transition">
-                            Envoyer le message ↗
-                        </button>
-                    </div>
-                {{ form_end(contactForm) }}
-            </div>
-        </div>
-    </section>
-
-</div>
 {% endblock %}

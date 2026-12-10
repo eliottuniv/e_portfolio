@@ -1,0 +1,18 @@
+menu:
+    home: Home
+    about: About
+    projects: Projects
+    cv: Resume
+theme:
+    dark: Dark mode
+    light: Light mode
+home:
+    subtitle: Networks & Telecommunications student (BUT R&T)
+    see_projects: See my projects
+    projects_title: My projects
+    project1_title: Project 1
+    project1_text: Describe your first project here.
+    project2_title: Project 2
+    project2_text: Describe your second project here.
+    project3_title: Project 3
+    project3_text: Describe your third project here.

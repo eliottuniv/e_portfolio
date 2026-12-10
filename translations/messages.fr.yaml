@@ -1,0 +1,18 @@
+menu:
+    home: Accueil
+    about: À propos
+    projects: Projets
+    cv: CV
+theme:
+    dark: Mode sombre
+    light: Mode clair
+home:
+    subtitle: Étudiant en BUT R&T
+    see_projects: Voir mes projets
+    projects_title: Mes projets
+    project1_title: Projet 1
+    project1_text: Décris ton premier projet ici.
+    project2_title: Projet 2
+    project2_text: Décris ton deuxième projet ici.
+    project3_title: Projet 3
+    project3_text: Décris ton troisième projet ici.

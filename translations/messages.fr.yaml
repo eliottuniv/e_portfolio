@@ -3,6 +3,7 @@ menu:
     about: À propos
     projects: Projets
     cv: CV
+    skills: Compétences
 theme:
     dark: Mode sombre
     light: Mode clair
@@ -16,3 +17,13 @@ home:
     project2_text: Décris ton deuxième projet ici.
     project3_title: Projet 3
     project3_text: Décris ton troisième projet ici.
+    more_title: ...
+    more_text: ...
+    more_button: ...
+    
+cv:
+    dream_job: Futur administrateur réseaux et cybersécurité
+    download: Télécharger mon CV
+    education_title: Formations
+    experience_title: Expériences professionnelles
+    skills_title: Compétences

@@ -1,14 +1,87 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}CV{% endblock %}
-
 {% block body %}
-    <section class="section">
-        <h1 class="titre-section">À propos de moi</h1>
 
-        <div class="carte">
-            <h3>CV</h3>
-            <p>Écris ici ta présentation, ta formation et tes objectifs.</p>
+    <section class="hero">
+        <h1 class="grand-nom">
+            Eliott<span class="point-orange">.</span>
+        </h1>
+        <p class="sous-titre">{{ 'cv.dream_job'|trans }}</p>
+        <a href="#" class="bouton">{{ 'cv.download'|trans }}</a>
+    </section>
+
+    <section class="section">
+        <iframe src="{{ asset('documents/cv-eliott.pdf') }}#view=FitH&navpanes=0" class="cv-pdf"></iframe>
+    </section>
+
+    <section class="section">
+        <h2 class="titre-section">{{ 'cv.education_title'|trans }}</h2>
+        <div class="grille">
+            <div class="carte">
+                <h3>BUT Réseaux et Télécommunications</h3>
+                <p>IUT de Roanne</p>
+                <p>2026 – 2029</p>
+            </div>
+            <div class="carte">
+                <h3>Baccalauréat STI2D, spécialité SIN</h3>
+                <p>Lycée Carnot, Roanne</p>
+                <p>Obtenu en 2026</p>
+            </div>
         </div>
     </section>
+
+    <section class="section">
+        <h2 class="titre-section">{{ 'cv.experience_title'|trans }}</h2>
+        <div class="grille">
+            <div class="carte">
+                <h3>Trésorier du BDE Réseaux et Télécommunications</h3>
+                <p>IUT de Roanne – 2026</p>
+                 <p>Gestion du budget de l'association étudiante et suivi de la trésorerie. Organisation d'événements et de ventes étudiantes (logistique, stocks, billetterie).</p>
+            </div>
+            <div class="carte">
+                <h3>Projets réseaux, systèmes et développement</h3>
+                <p>IUT de Roanne / personnel – 2026</p>
+                <p>Configuration de switchs et routeurs Cisco, administration de serveurs Linux, création et déploiement de sites web.</p>
+            </div>
+            <div class="carte">
+                <h3>Stage d'observation (Seconde)</h3>
+                <p>Korian, pôle informatique, Lyon – 2024</p>
+                <p>Découverte d'un service informatique d'entreprise à grande échelle et sensibilisation à la cybersécurité.</p>
+            </div>
+            <div class="carte">
+                <h3>Stage d'observation (Seconde)</h3>
+                <p>Numériparc, Roanne – 2024</p>
+                <p>Observation du déploiement de serveurs Linux (Debian), de l'infrastructure réseau et de l'hébergement.</p>
+            </div>
+            <div class="carte">
+                <h3>Stage d'observation (Troisième)</h3>
+                <p>Performance, Charlieu – 2023</p>
+                <p>Préparation et paramétrage de postes clients, vérification du matériel et des logiciels.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="titre-section">{{ 'cv.skills_title'|trans }}</h2>
+        <div class="grille">
+            <div class="carte">
+                <h3>Réseaux</h3>
+                <p>Cisco (VLAN, routage, IPv4/IPv6), Wireshark</p>
+            </div>
+            <div class="carte">
+                <h3>Systèmes</h3>
+                <p>Linux (Debian, Ubuntu, NFS), Windows</p>
+            </div>
+            <div class="carte">
+                <h3>Développement</h3>
+                <p>Python, C, HTML/CSS, PHP (Symfony), Git</p>
+            </div>
+            <div class="carte">
+                <h3>Langues</h3>
+                <p>Français : langue maternelle</p>
+                <p>Anglais : B2</p>
+            </div>
+        </div>
+    </section>
+
 {% endblock %}

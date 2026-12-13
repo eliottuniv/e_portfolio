@@ -28,7 +28,7 @@
             <a href="{{ path('app_about') }}">{{ 'menu.about'|trans }}</a>
             <a href="{{ path('app_projects') }}">{{ 'menu.projects'|trans }}</a>
             <a href="{{ path('app_CV') }}">{{ 'menu.cv'|trans }}</a>
-
+            <a href="{{ path('app_competences') }}">{{ 'menu.skills'|trans }}</a>
             {# Bouton langue : même page, autre langue #}
             {% set autre_langue = app.request.locale == 'fr' ? 'en' : 'fr' %}
             <a class="bouton-theme" href="{{ path(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')|merge({'_locale': autre_langue})) }}">

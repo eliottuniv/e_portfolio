@@ -3,6 +3,7 @@ menu:
     about: About
     projects: Projects
     cv: Resume
+    skills: Skills
 theme:
     dark: Dark mode
     light: Light mode
@@ -16,3 +17,9 @@ home:
     project2_text: Describe your second project here.
     project3_title: Project 3
     project3_text: Describe your third project here.
+cv:
+    dream_job: Future network and cybersecurity administrator
+    download: Download my CV
+    education_title: Education
+    experience_title: Professional experience
+    skills_title: Skills

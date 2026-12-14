@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Eliott — Portfolio{% endblock %}</title>
-
+    <link rel="icon" type="image/e.png" href="/images/e.png">
     {# Deux polices modernes : Syne pour les titres, Inter pour le texte #}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-
+    
     {# Charge automatiquement ton fichier assets/styles/app.css #}
     {% block javascripts %}
-        {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% block importmap %}<link rel="stylesheet" href="/styles/app.css">{% endblock %}
     {% endblock %}
 </head>
 <body>
@@ -29,6 +29,7 @@
             <a href="{{ path('app_projects') }}">{{ 'menu.projects'|trans }}</a>
             <a href="{{ path('app_CV') }}">{{ 'menu.cv'|trans }}</a>
             <a href="{{ path('app_competences') }}">{{ 'menu.skills'|trans }}</a>
+            <a href="{{ path('app_contact', {'_locale': app.request.locale}) }}">{{ 'menu.contact'|trans }}</a>
             {# Bouton langue : même page, autre langue #}
             {% set autre_langue = app.request.locale == 'fr' ? 'en' : 'fr' %}
             <a class="bouton-theme" href="{{ path(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')|merge({'_locale': autre_langue})) }}">

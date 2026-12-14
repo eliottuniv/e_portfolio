@@ -1,76 +1,71 @@
 {% extends 'base.html.twig' %}
 {% block body %}
 
-    {# En-tête de la page #}
     <section id="apropos" class="hero">
-        <h1 class="grand-nom">
-            loisir<br>
-            <span>Portfolio</span><span class="point-orange">.</span>
-        </h1>
+        <h1 class="grand-nom">{{ 'about.header'|trans }}<span class="point-orange">.</span></h1>
     </section>
 
-    {# Présentation #}
     <section id="presentation" class="section">
-        <h2 class="titre-section">À propos de moi</h2>
-        <p>Je suis étudiant en première année de BUT Réseaux et Télécommunications.</p>
-        <p>J'aime ce domaine depuis petit, et j'aime découvrir le fonctionnement d'Internet, créer et maintenir des réseaux, mais surtout la cybersécurité.</p>
+        <h2 class="titre-section">{{ 'about.me_title'|trans }}</h2>
+        <p>{{ 'about.me_1'|trans }}</p>
+        <p>{{ 'about.me_2'|trans }}</p>
     </section>
 
-    {# Parcours scolaire #}
     <section id="parcours" class="section">
-        <h2 class="titre-section">Mon parcours</h2>
+        <h2 class="titre-section">{{ 'about.path_title'|trans }}</h2>
         <div class="grille">
             <div class="carte">
-                <h3>BUT Réseaux et Télécommunications</h3>
-                <p>IUT de Roanne</p>
-                <p>2026 – aujourd'hui</p>
+                <h3>{{ 'about.edu1_title'|trans }}</h3>
+                <p>{{ 'about.edu1_1'|trans }}</p>
+                <p>{{ 'about.edu1_2'|trans }}</p>
             </div>
             <div class="carte">
-                <h3>Baccalauréat STI2D, spécialité SIN</h3>
-                <p>Lycée Jean Puy, Roanne – 2023-2024</p>
-                <p>Lycée Carnot, Roanne – 2024-2026</p>
-                <p>Obtenu en 2026</p>
+                <h3>{{ 'about.edu2_title'|trans }}</h3>
+                <p>{{ 'about.edu2_1'|trans }}</p>
+                <p>{{ 'about.edu2_2'|trans }}</p>
+                <p>{{ 'about.edu2_3'|trans }}</p>
             </div>
             <div class="carte">
-    <h3>Diplôme national du brevet</h3>
-    <p>Collège college jules ferry</p>
-    <p>Obtenu en 2023</p>
-</div>
+                <h3>{{ 'about.edu3_title'|trans }}</h3>
+                <p>{{ 'about.edu3_1'|trans }}</p>
+                <p>{{ 'about.edu3_2'|trans }}</p>
+            </div>
         </div>
     </section>
 
-    {# Centres d'intérêt #}
     <section id="centres-interet" class="section">
-        <h2 class="titre-section">Mes centres d'intérêt</h2>
+        <h2 class="titre-section">{{ 'about.interests_title'|trans }}</h2>
         <div class="grille">
             <div class="carte">
-                <h3>Les voitures</h3>
-                <p>J'aime conduire, voir et écouter le son des voitures, notamment les voitures de style japonais.</p>
-                <p>Ma passion, c'est le drift.</p>
-                <p>Je vais souvent voir des rassemblements automobiles.</p>
-                 <img src="{{ asset('images/voiture.png') }}" alt="moi voiture" class="image-projet photo-zoom">
+                <h3>{{ 'about.cars_title'|trans }}</h3>
+                <p>{{ 'about.cars_1'|trans }}</p>
+                <p>{{ 'about.cars_2'|trans }}</p>
+                <p>{{ 'about.cars_3'|trans }}</p>
+                <img src="/images/voiture.png" alt="{{ 'about.cars_title'|trans }}" class="image-projet photo-zoom">
             </div>
             <div class="carte">
-                <h3>La musculation</h3>
-                <p>Je pratique la musculation depuis un an, et je m'entraîne désormais 4 fois par semaine.</p>
-                <p>Cela m'apporte énormément de discipline et de régularité, ainsi que le dépassement de soi.</p>
-                <p>Ça m'aide aussi à décompresser.</p>
+                <h3>{{ 'about.gym_title'|trans }}</h3>
+                <p>{{ 'about.gym_1'|trans }}</p>
+                <p>{{ 'about.gym_2'|trans }}</p>
+                <p>{{ 'about.gym_3'|trans }}</p>
+                <img src="/images/sport.png" alt="{{ 'about.gym_title'|trans }}" class="image-projet photo-zoom">
             </div>
             <div class="carte">
-                <h3>L'informatique</h3>
-                <p>J'aime énormément créer des projets personnels et les pousser au maximum.</p>
-                <p>Surtout quand ils me sont utiles au quotidien.</p>
-                <p>Par exemple : un système réalisé avec Claude Code et d'autres API pour organiser mon coffre Obsidian et automatiser la gestion de plusieurs projets.</p>
-                <img src="{{ asset('images/obsidian.png') }}" alt="Vue réseau de mon coffre Obsidian" class="image-projet photo-zoom">
+                <h3>{{ 'about.it_title'|trans }}</h3>
+                <p>{{ 'about.it_1'|trans }}</p>
+                <p>{{ 'about.it_2'|trans }}</p>
+                <p>{{ 'about.it_3'|trans }}</p>
+                <img src="/images/obsidian.png" alt="{{ 'about.it_title'|trans }}" class="image-projet photo-zoom">
             </div>
             <div class="carte">
-                <h3>La musique</h3>
-                <p>J'aime énormément écouter de la musique, de plusieurs styles.</p>
-                <p>Je me suis également lancé dans l'apprentissage d'un instrument : la guitare électrique.</p>
-                <img src="{{ asset('images/guitare.png') }}" alt="Vue réseau de mon coffre Obsidian" class="image-projet photo-zoom">
+                <h3>{{ 'about.music_title'|trans }}</h3>
+                <p>{{ 'about.music_1'|trans }}</p>
+                <p>{{ 'about.music_2'|trans }}</p>
+                <img src="/images/guitare.png" alt="{{ 'about.music_title'|trans }}" class="image-projet photo-zoom">
             </div>
         </div>
     </section>
+
 <script>
 document.querySelectorAll('.photo-zoom').forEach(function (photo) {
     photo.addEventListener('click', function () {

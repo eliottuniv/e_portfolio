@@ -13,7 +13,7 @@
         <a href="{{ path('app_projects') }}" class="bouton">{{ 'home.see_projects'|trans }}</a>
     </section>
 
-    {# Aperçu des projets #}
+    {# Mes compétences #}
     <section class="section">
         <h2 class="titre-section">{{ 'home.projects_title'|trans }}</h2>
 
@@ -21,17 +21,21 @@
             <div class="carte">
                 <h3>{{ 'home.project1_title'|trans }}</h3>
                 <p>{{ 'home.project1_text'|trans }}</p>
+                <a href="{{ path('app_competences', {'_locale': app.request.locale}) }}" class="bouton">{{ 'home.learn_more'|trans }}</a>
             </div>
             <div class="carte">
                 <h3>{{ 'home.project2_title'|trans }}</h3>
                 <p>{{ 'home.project2_text'|trans }}</p>
+                <a href="{{ path('app_competences', {'_locale': app.request.locale}) }}" class="bouton">{{ 'home.learn_more'|trans }}</a>
             </div>
             <div class="carte">
                 <h3>{{ 'home.project3_title'|trans }}</h3>
                 <p>{{ 'home.project3_text'|trans }}</p>
+                <a href="{{ path('app_competences', {'_locale': app.request.locale}) }}" class="bouton">{{ 'home.learn_more'|trans }}</a>
             </div>
         </div>
     </section>
+
     <section class="section">
         <h2 class="titre-section">{{ 'home.more_title'|trans }}</h2>
 

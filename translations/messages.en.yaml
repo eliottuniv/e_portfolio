@@ -1,25 +1,52 @@
-menu:
-    home: Home
-    about: About
-    projects: Projects
-    cv: Resume
-    skills: Skills
-theme:
-    dark: Dark mode
-    light: Light mode
-home:
-    subtitle: Networks & Telecommunications student (BUT R&T) Group B2
-    see_projects: See my projects
-    projects_title: My projects
-    project1_title: Project 1
-    project1_text: Describe your first project here.
-    project2_title: Project 2
-    project2_text: Describe your second project here.
-    project3_title: Project 3
-    project3_text: Describe your third project here.
-cv:
-    dream_job: Future network and cybersecurity administrator
-    download: Download my CV
-    education_title: Education
-    experience_title: Professional experience
-    skills_title: Skills
+home.subtitle: "Networks & Telecommunications student (BUT R&T) at IUT de Roanne, looking for an apprenticeship."
+home.see_projects: "See my projects"
+home.projects_title: "My skills"
+home.project1_title: "Networking — VLANs on Cisco"
+home.project1_text: "Configuring VLANs, 802.1Q trunks and securing a Cisco 2960 switch."
+home.project2_title: "Systems — Linux Samba server"
+home.project2_text: "Installing and managing a Samba server on Linux via the command line."
+home.project3_title: "Cybersecurity — Password auditing"
+home.project3_text: "Testing password strength with John the Ripper on Kali Linux."
+home.learn_more: "Learn more"
+home.more_title: "Find out more"
+home.more_text: "Discover my background and my interests."
+home.more_button: "About me"
+menu.home: "Home"
+menu.about: "About"
+menu.projects: "Projects"
+menu.cv: "Resume"
+menu.skills: "Skills"
+menu.contact: "Contact"
+theme.dark: "Dark mode"
+theme.light: "Light mode"
+about.header: "About"
+about.me_title: "About me"
+about.me_1: "I am a first-year Networks & Telecommunications student (BUT R&T)."
+about.me_2: "I've loved this field since I was young, and I enjoy discovering how the Internet works, building and maintaining networks, but above all cybersecurity."
+about.path_title: "My background"
+about.edu1_title: "BUT in Networks & Telecommunications"
+about.edu1_1: "IUT de Roanne"
+about.edu1_2: "2026 – present"
+about.edu2_title: "STI2D Baccalaureate, SIN specialty"
+about.edu2_1: "Lycée Jean Puy, Roanne – 2023-2024"
+about.edu2_2: "Lycée Carnot, Roanne – 2024-2026"
+about.edu2_3: "Obtained in 2026"
+about.edu3_title: "National Brevet diploma"
+about.edu3_1: "Jules Ferry secondary school"
+about.edu3_2: "Obtained in 2023"
+about.interests_title: "My interests"
+about.cars_title: "Cars"
+about.cars_1: "I love driving, watching and listening to the sound of cars, especially Japanese-style cars."
+about.cars_2: "My passion is drifting."
+about.cars_3: "I often go to car meets."
+about.gym_title: "Weight training"
+about.gym_1: "I've been weight training for a year, and I now work out 4 times a week."
+about.gym_2: "It brings me a lot of discipline and consistency, as well as pushing my limits."
+about.gym_3: "It also helps me unwind."
+about.it_title: "Computing"
+about.it_1: "I really enjoy creating personal projects and pushing them as far as I can."
+about.it_2: "Especially when they're useful to me day to day."
+about.it_3: "For example: a system built with Claude Code and other APIs to organise my Obsidian vault and automate the management of several projects."
+about.music_title: "Music"
+about.music_1: "I really enjoy listening to music, across several styles."
+about.music_2: "I've also started learning an instrument: the electric guitar."

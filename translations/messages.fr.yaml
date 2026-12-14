@@ -1,29 +1,52 @@
-menu:
-    home: Accueil
-    about: À propos
-    projects: Projets
-    cv: CV
-    skills: Compétences
-theme:
-    dark: Mode sombre
-    light: Mode clair
-home:
-    subtitle: Étudiant en BUT R&T Groupe B2
-    see_projects: Voir mes projets
-    projects_title: Mes projets
-    project1_title: Projet 1
-    project1_text: Décris ton premier projet ici.
-    project2_title: Projet 2
-    project2_text: Décris ton deuxième projet ici.
-    project3_title: Projet 3
-    project3_text: Décris ton troisième projet ici.
-    more_title: ...
-    more_text: ...
-    more_button: ...
-    
-cv:
-    dream_job: Futur administrateur réseaux et cybersécurité
-    download: Télécharger mon CV
-    education_title: Formations
-    experience_title: Expériences professionnelles
-    skills_title: Compétences
+home.subtitle: "Étudiant en BUT Réseaux & Télécommunications à l'IUT de Roanne, à la recherche d'une alternance."
+home.see_projects: "Voir mes projets"
+home.projects_title: "Mes compétences"
+home.project1_title: "Réseau — VLAN sur Cisco"
+home.project1_text: "Configuration de VLAN, de trunks 802.1Q et sécurisation d'un switch Cisco 2960."
+home.project2_title: "Système — Serveur Linux Samba"
+home.project2_text: "Installation et administration d'un serveur Samba sous Linux en ligne de commande."
+home.project3_title: "Cybersécurité — Audit de mots de passe"
+home.project3_text: "Test de la solidité de mots de passe avec John the Ripper sous Kali Linux."
+home.learn_more: "En savoir plus"
+home.more_title: "Pour en savoir plus"
+home.more_text: "Découvrez mon parcours et mes centres d'intérêt."
+home.more_button: "À propos de moi"
+about.header: "À propos"
+about.me_title: "À propos de moi"
+about.me_1: "Je suis étudiant en première année de BUT Réseaux et Télécommunications."
+about.me_2: "J'aime ce domaine depuis petit, et j'aime découvrir le fonctionnement d'Internet, créer et maintenir des réseaux, mais surtout la cybersécurité."
+about.path_title: "Mon parcours"
+about.edu1_title: "BUT Réseaux et Télécommunications"
+about.edu1_1: "IUT de Roanne"
+about.edu1_2: "2026 – aujourd'hui"
+about.edu2_title: "Baccalauréat STI2D, spécialité SIN"
+about.edu2_1: "Lycée Jean Puy, Roanne – 2023-2024"
+about.edu2_2: "Lycée Carnot, Roanne – 2024-2026"
+about.edu2_3: "Obtenu en 2026"
+about.edu3_title: "Diplôme national du brevet"
+about.edu3_1: "Collège Jules Ferry"
+about.edu3_2: "Obtenu en 2023"
+about.interests_title: "Mes centres d'intérêt"
+about.cars_title: "Les voitures"
+about.cars_1: "J'aime conduire, voir et écouter le son des voitures, notamment les voitures de style japonais."
+about.cars_2: "Ma passion, c'est le drift."
+about.cars_3: "Je vais souvent voir des rassemblements automobiles."
+about.gym_title: "La musculation"
+about.gym_1: "Je pratique la musculation depuis un an, et je m'entraîne désormais 4 fois par semaine."
+about.gym_2: "Cela m'apporte énormément de discipline et de régularité, ainsi que le dépassement de soi."
+about.gym_3: "Ça m'aide aussi à décompresser."
+about.it_title: "L'informatique"
+about.it_1: "J'aime énormément créer des projets personnels et les pousser au maximum."
+about.it_2: "Surtout quand ils me sont utiles au quotidien."
+about.it_3: "Par exemple : un système réalisé avec Claude Code et d'autres API pour organiser mon coffre Obsidian et automatiser la gestion de plusieurs projets."
+about.music_title: "La musique"
+about.music_1: "J'aime énormément écouter de la musique, de plusieurs styles."
+about.music_2: "Je me suis également lancé dans l'apprentissage d'un instrument : la guitare électrique."
+menu.home: "Accueil"
+menu.about: "À propos"
+menu.projects: "Projets"
+menu.cv: "CV"
+menu.skills: "Compétences"
+menu.contact: "Contact"
+theme.dark: "Mode sombre"
+theme.light: "Mode clair"

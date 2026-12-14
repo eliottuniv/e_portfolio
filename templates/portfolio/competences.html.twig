@@ -7,7 +7,7 @@
         <p class="sous-titre">Mon auto-évaluation des compétences du BUT R&T, avec mes preuves.</p>
     </section>
 
-       {# ===== RT1 ADMINISTRER ===== #}
+    {# ===== RT1 ADMINISTRER ===== #}
     <section class="section">
         <h2 class="titre-section">Administrer les réseaux et l'Internet</h2>
         <div class="grille">
@@ -24,22 +24,19 @@
                 <p><strong>Analyse :</strong> ...</p>
             </div>
             <div class="carte">
-                 <h3>AC11.03 : Configurer les fonctions de base du réseau local</h3>
-                 <p><strong>Niveau :</strong> 3/4</p>
-                 <p><strong>Preuve :</strong> TP R1.03 (en binôme) sur switch Cisco 2960 :</p>
-                 
-                <p><strong>Analyse :</strong> </p>
-                <ul>
-                     <li>TP1 : configuration de base (mots de passe), création de VLAN, VLAN d'administration avec adresse IP, affectation des ports, accès à distance en Telnet.</li>
-                     <li>TP2 : ports access et trunk (802.1Q), sauvegarde de la configuration sur un serveur TFTP, analyse des trames STP et ARP avec Wireshark.</li>
-                     <li>TP3 : restauration d'une configuration depuis TFTP, VLAN « utilisateurs » et « direction », trunk entre deux commutateurs.</li>
-                </ul>
+                <h3>AC11.03 : Configurer les fonctions de base du réseau local</h3>
+                <p><strong>Niveau :</strong> 3/4</p>
+                <p><strong>Preuve :</strong> TP R1.03 en binôme sur switch Cisco 2960 : création de VLAN, ports access et trunk (802.1Q), accès Telnet, sauvegarde et restauration de la configuration via TFTP.</p>
+                <img src="/images/captureentreprisevlan.png" alt="Configuration des VLAN sur le switch" class="image-projet photo-zoom">
+                <img src="/images/captureenablesecret.png" alt="Capture d'écran de l'enable secret" class="image-projet photo-zoom">
+                <p><strong>Analyse :</strong> J'ai appris à séparer un réseau avec des VLAN et à les relier par un trunk. Un oubli d'enable secret m'a appris à toujours vérifier ma config avant de la sauvegarder.</p>
             </div>
             <div class="carte">
                 <h3>AC11.04 : Maîtriser les principes des systèmes d'exploitation</h3>
-                <p><strong>Niveau :</strong> ...</p>
-                <p><strong>Preuve :</strong> ...</p>
-                <p><strong>Analyse :</strong> ...</p>
+                <p><strong>Niveau :</strong> 3/4</p>
+                <p><strong>Preuve :</strong> TP Samba4 sous Linux : mise à jour du système, nom FQDN du serveur, arrêt des services inutiles, puis installation de Samba et vérification de ses démons (smbd, winbindd).</p>
+                <img src="/images/sambalinux.png" alt="Démons Samba en cours d'exécution" class="image-projet photo-zoom">
+                <p><strong>Analyse :</strong> J'ai appris à administrer un serveur Linux en ligne de commande et à y installer Samba pour partager des ressources avec des PC Windows. J'ai compris qu'un nom de serveur correct est indispensable, et je sais vérifier avec ps qu'un service tourne bien.</p>
             </div>
             <div class="carte">
                 <h3>AC11.05 : Identifier les dysfonctionnements du réseau local</h3>
@@ -99,9 +96,10 @@
         <div class="grille">
             <div class="carte">
                 <h3>AC13.01 : Utiliser un système informatique et ses outils</h3>
-                <p><strong>Niveau :</strong> ...</p>
-                <p><strong>Preuve :</strong> ...</p>
-                <p><strong>Analyse :</strong> ...</p>
+                <p><strong>Niveau :</strong> 4/4</p>
+                <p><strong>Preuve :</strong> TP SAÉ1.01 (hygiène informatique) : j'ai appris à utiliser l'outil John the Ripper sous Kali Linux pour tester la solidité de mots de passe à partir de leurs hachages.</p>
+                <img src="/images/kali.png" alt="Utilisation de John the Ripper" class="image-projet photo-zoom">
+                <p><strong>Analyse :</strong> J'ai appris à me servir de John the Ripper : charger un fichier de hachages, lancer une attaque par dictionnaire avec --wordlist, puis afficher les résultats avec --show. J'ai découvert comment un outil automatise le test de milliers de mots de passe en quelques secondes.</p>
             </div>
             <div class="carte">
                 <h3>AC13.02 : Lire, exécuter, corriger et modifier un programme</h3>
@@ -136,4 +134,11 @@
         </div>
     </section>
 
+<script>
+document.querySelectorAll('.photo-zoom').forEach(function (photo) {
+    photo.addEventListener('click', function () {
+        photo.classList.toggle('plein-ecran');
+    });
+});
+</script>
 {% endblock %}

@@ -1,16 +1,15 @@
 /* =========================================================
-   1. LES COULEURS DU SITE (Faciles à modifier)
+   1. LES COULEURS DU SITE
    ========================================================= */
 :root {
-    --fond: #f7f5f0;       /* Fond papier clair */
-    --carte: #ffffff;      /* Fond des cartes */
-    --texte: #141414;      /* Couleur du texte */
-    --bleu: #1d4ed8;       /* Couleur principale */
-    --orange: #ff4d2a;     /* Couleur secondaire */
-    --bordure: #dcdad3;    /* Couleur des bordures */
+    --fond: #f7f5f0;
+    --carte: #ffffff;
+    --texte: #141414;
+    --bleu: #1d4ed8;
+    --orange: #ff4d2a;
+    --bordure: #dcdad3;
 }
 
-/* Quand le mode sombre est activé, on change juste ces valeurs */
 body.dark {
     --fond: #111318;
     --carte: #1c1f26;
@@ -21,15 +20,10 @@ body.dark {
 }
 
 /* =========================================================
-   2. RÉGLAGES GÉNÉRAUX DE LA PAGE
+   2. RÉGLAGES GÉNÉRAUX
    ========================================================= */
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
@@ -75,9 +69,7 @@ body {
     font-size: 0.95rem;
 }
 
-.menu-liens a:hover {
-    color: var(--bleu);
-}
+.menu-liens a:hover { color: var(--bleu); }
 
 .bouton-theme {
     background: var(--fond);
@@ -90,7 +82,7 @@ body {
 }
 
 /* =========================================================
-   4. MISE EN PAGE ET GRAND TITRE (ELIOTT)
+   4. MISE EN PAGE ET GRAND TITRE
    ========================================================= */
 .conteneur {
     max-width: 1000px;
@@ -106,42 +98,33 @@ body {
 .grand-nom {
     font-family: 'Syne', sans-serif;
     font-weight: 800;
-    /* Taille fluide : grand sur téléphone, géant sur PC */
-    font-size: clamp(3.2rem, 10vw, 7.5rem);
+    font-size: clamp(3.5rem, 11vw, 9rem);
     line-height: 0.95;
     margin: 0 0 24px 0;
     text-transform: uppercase;
 }
 
-.grand-nom span {
-    color: var(--bleu);
-}
-
-.point-orange {
-    color: var(--orange) !important;
-}
+.grand-nom span { color: var(--bleu); }
+.point-orange { color: var(--orange) !important; }
 
 .sous-titre {
-    font-size: 1.2rem;
+    font-size: 1.4rem;
     max-width: 600px;
     line-height: 1.6;
     opacity: 0.85;
 }
 
 /* =========================================================
-   5. SECTIONS, GRILLES ET CARTES (Pour tes futurs blocs)
+   5. SECTIONS, GRILLES ET CARTES
    ========================================================= */
-.section {
-    padding: 60px 0;
-}
+.section { padding: 60px 0; }
 
 .titre-section {
     font-family: 'Syne', sans-serif;
-    font-size: 2rem;
+    font-size: 2.2rem;
     margin-bottom: 24px;
 }
 
-/* Crée automatiquement des colonnes qui s'adaptent à la largeur de l'écran */
 .grille {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -152,7 +135,7 @@ body {
     background-color: var(--carte);
     border: 1px solid var(--bordure);
     border-radius: 16px;
-    padding: 24px;
+    padding: 2rem;
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
@@ -164,6 +147,7 @@ body {
 .carte h3 {
     margin-top: 0;
     font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
 }
 
 .bouton {
@@ -185,10 +169,11 @@ body {
     opacity: 0.7;
 }
 
-.cache {
-    display: none;
-}
+.cache { display: none; }
 
+/* =========================================================
+   6. IMAGES ET ZOOM
+   ========================================================= */
 .image-projet {
     max-width: 100%;
     height: auto;
@@ -196,24 +181,71 @@ body {
 }
 
 .plein-ecran {
-    position: fixed;      /* reste fixé à l'écran, même si on scrolle */
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;  /* agrandit sans déformer */
-    background: rgba(0, 0, 0, 0.85); /* fond sombre autour de l'image */
-    z-index: 1000;        /* passe au-dessus du menu et du reste */
+    object-fit: contain;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 1000;
     cursor: zoom-out;
-    border-radius: 0;     /* annule l'arrondi de .image-projet */
-}
-.carte:has(.plein-ecran) {
-    transform: none;
+    border-radius: 0;
 }
 
+.carte:has(.plein-ecran) { transform: none; }
+
+/* =========================================================
+   7. CV ET FORMULAIRE
+   ========================================================= */
 .cv-pdf {
     width: 100%;
-    height: 90vh;      /* 90 % de la hauteur de l'écran */
+    height: 90vh;
     border: none;
     border-radius: 8px;
+}
+
+.formulaire {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--carte);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--bordure);
+}
+
+.formulaire label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-weight: 500;
+    color: var(--texte);
+}
+
+.formulaire input,
+.formulaire textarea {
+    padding: 0.7rem;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.formulaire input:focus,
+.formulaire textarea:focus {
+    outline: none;
+    border-color: var(--bleu);
+}
+
+.formulaire textarea { resize: vertical; }
+
+.formulaire .bouton {
+    align-self: flex-start;
+    cursor: pointer;
+    border: none;
 }

@@ -39,7 +39,7 @@ final class PortfolioController extends AbstractController
         return $this->render('portfolio/CV.html.twig');
     }
 
-        #[Route('/{_locale}/competences', name: 'app_competences', requirements: ['_locale' => 'fr|en'])]
+    #[Route('/{_locale}/competences', name: 'app_competences', requirements: ['_locale' => 'fr|en'])]
     public function competences(): Response
     {
         return $this->render('portfolio/competences.html.twig');
@@ -51,10 +51,15 @@ final class PortfolioController extends AbstractController
         return $this->render('portfolio/inscription.html.twig');
     }
 
+    #[Route('/{_locale}/contact', name: 'app_contact', requirements: ['_locale' => 'fr|en'])]
+    public function contact(): Response
+    {
+        return $this->render('portfolio/contact.html.twig');
+    }
+
     #[Route('/{_locale}/merci', name: 'app_merci', requirements: ['_locale' => 'fr|en'])]
     public function merci(): Response
     {
         return $this->render('portfolio/merci.html.twig');
     }
 }
-

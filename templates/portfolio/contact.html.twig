@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <section class="hero">
+        <h1 class="grand-nom">Contact<span class="point-orange">.</span></h1>
+        <p class="sous-titre">Une question ou une proposition d'alternance ? Écrivez-moi.</p>
+    </section>
+
+    <section class="section">
+        <form action="{{ path('app_merci', {'_locale': app.request.locale}) }}" method="post" class="formulaire">
+            <label>Nom
+                <input type="text" name="nom" required>
+            </label>
+            <label>Email
+                <input type="email" name="email" required>
+            </label>
+            <label>Message
+                <textarea name="message" rows="5" required></textarea>
+            </label>
+            <button type="submit" class="bouton">Envoyer</button>
+        </form>
+    </section>
+{% endblock %}
